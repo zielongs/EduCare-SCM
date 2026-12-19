@@ -1,6 +1,7 @@
 /*--------------------------------------------------
 Author      : Amir Lukman Bin Rozalan
-Updated by  : Amir Lukman, Noraziela Binti Jepsin
+Updated by  : Amir Lukman, Noraziela Binti Jepsin;
+              TMA4093 Group 10 (SIMULATED CR-01, Dec 2026)
 Tested by   : Noraziela Binti Jepsin
 Date        : 04 January 2026
 Description : 
@@ -22,6 +23,21 @@ class AdminReplacementScreen extends StatefulWidget {
 class _AdminReplacementScreenState extends State<AdminReplacementScreen>
     with SingleTickerProviderStateMixin {
   late TabController _tabController;
+
+  // SIMULATED CR-01: Fix approve/reject not updating request status.
+  // Before CR-01, Approve/Reject only showed a SnackBar; the request stayed
+  // in the Pending tab with active buttons. This in-memory state records the
+  // admin's decision so the request moves from Pending to History.
+  // Simulation only: the decision is NOT persisted to Firestore.
+  String? _pendingDecision; // null = still pending; 'Approved' / 'Rejected'
+
+  // SIMULATED CR-01: single handler used by both Approve and Reject buttons.
+  void _decideRequest(String decision) {
+    setState(() => _pendingDecision = decision);
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text("Request $decision")),
+    );
+  }
 
   @override
   void initState() {
@@ -135,9 +151,11 @@ class _AdminReplacementScreenState extends State<AdminReplacementScreen>
                     fontWeight: FontWeight.bold,
                     fontSize: 16,
                   ),
-                  tabs: const <Widget>[
-                    Tab(text: "Pending (1)"),
-                    Tab(text: "History"),
+                  // SIMULATED CR-01: pending count reflects the decision
+                  // instead of the hardcoded "Pending (1)".
+                  tabs: <Widget>[
+                    Tab(text: "Pending (${_pendingDecision == null ? 1 : 0})"),
+                    const Tab(text: "History"),
                   ],
                 ),
               ),
@@ -160,17 +178,27 @@ class _AdminReplacementScreenState extends State<AdminReplacementScreen>
       padding: const EdgeInsets.symmetric(horizontal: 20),
       child: Column(
         children: <Widget>[
-          _buildRequestCard(
-            isPending: true,
-            headerColor: const Color(0xFFFF5252),
-            headerText: "UNCOMPLETED : Science",
-            tutorName: "Norlie",
-            originalDate: "Thu, Nov 15, 2026",
-            originalTime: "9:00 AM - 10:00 AM",
-            reqDate: "Fri, Nov 16, 2026",
-            reqTime: "10:00 AM - 11:00 AM",
-            reason: "Medical Personal",
-          ),
+          // SIMULATED CR-01: show the request only while it is undecided.
+          if (_pendingDecision == null)
+            _buildRequestCard(
+              isPending: true,
+              headerColor: const Color(0xFFFF5252),
+              headerText: "UNCOMPLETED : Science",
+              tutorName: "Norlie",
+              originalDate: "Thu, Nov 15, 2026",
+              originalTime: "9:00 AM - 10:00 AM",
+              reqDate: "Fri, Nov 16, 2026",
+              reqTime: "10:00 AM - 11:00 AM",
+              reason: "Medical Personal",
+            )
+          else
+            const Padding(
+              padding: EdgeInsets.only(top: 40),
+              child: Text(
+                "No pending requests",
+                style: TextStyle(fontWeight: FontWeight.bold),
+              ),
+            ),
         ],
       ),
     );
@@ -181,6 +209,25 @@ class _AdminReplacementScreenState extends State<AdminReplacementScreen>
       padding: const EdgeInsets.symmetric(horizontal: 20),
       child: Column(
         children: <Widget>[
+          // SIMULATED CR-01: a decided request appears in History with
+          // its recorded status.
+          if (_pendingDecision != null) ...<Widget>[
+            _buildRequestCard(
+              isPending: false,
+              headerColor: const Color(0xFF00ACC1),
+              headerText: "COMPLETED : Science",
+              tutorName: "Norlie",
+              originalDate: "Thu, Nov 15, 2026",
+              originalTime: "9:00 AM - 10:00 AM",
+              reqDate: "Fri, Nov 16, 2026",
+              reqTime: "10:00 AM - 11:00 AM",
+              reason: "Medical Personal",
+              status: _pendingDecision,
+              statusColor:
+                  _pendingDecision == "Approved" ? Colors.green : Colors.red,
+            ),
+            const SizedBox(height: 15),
+          ],
           _buildRequestCard(
             isPending: false,
             headerColor: const Color(0xFF00ACC1),
@@ -355,11 +402,8 @@ class _AdminReplacementScreenState extends State<AdminReplacementScreen>
                     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                     children: <Widget>[
                       ElevatedButton(
-                        onPressed: () {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(content: Text("Request Approved")),
-                          );
-                        },
+                        // SIMULATED CR-01: was SnackBar only; now updates status.
+                        onPressed: () => _decideRequest("Approved"),
                         style: ElevatedButton.styleFrom(
                           backgroundColor: const Color(0xFF2E7D32),
                           shape: RoundedRectangleBorder(
@@ -376,11 +420,8 @@ class _AdminReplacementScreenState extends State<AdminReplacementScreen>
                         ),
                       ),
                       ElevatedButton(
-                        onPressed: () {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(content: Text("Request Rejected")),
-                          );
-                        },
+                        // SIMULATED CR-01: was SnackBar only; now updates status.
+                        onPressed: () => _decideRequest("Rejected"),
                         style: ElevatedButton.styleFrom(
                           backgroundColor: const Color(0xFFEF5350),
                           shape: RoundedRectangleBorder(
