@@ -42,7 +42,10 @@ class _StudentLoginScreenState extends State<StudentLoginScreen> {
   // ✅ Login method with Firebase
   Future<void> loginUser() async {
     // Step 1: Check input fields
-    if (_emailController.text.isEmpty || _passwordController.text.isEmpty) {
+
+    // SIMULATED CR-04 (Preventive): Add trim() to remove leading/trailing whitespace from email and password inputs
+    if (_emailController.text.trim().isEmpty ||
+        _passwordController.text.trim().isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text("Please fill in all fields")),
       );
@@ -56,13 +59,12 @@ class _StudentLoginScreenState extends State<StudentLoginScreen> {
 
     try {
       // Step 3: Sign in user with email + password
-      UserCredential userCredential = await _auth.signInWithEmailAndPassword(
+      await _auth.signInWithEmailAndPassword(
         email: _emailController.text.trim(),
         password: _passwordController.text.trim(),
       );
 
-      print("Login successful!");
-      print(userCredential);
+      // SIMULATED CR-04 (Preventive): Remove the print statements that could expose sensitive information in production logs
 
       // Step 4: Show success message
       if (mounted) {
