@@ -51,36 +51,41 @@ class _StudentRegisterScreenState extends State<StudentRegisterScreen> {
 
   //  Sign Up method with Firebase
   Future<void> signUpUser() async {
-    // Step 1: Validate inputs
-    if (_emailController.text.isEmpty) {
-      _showSnackBar('Please enter your email address', isError: true);
-      return;
-    }
+// Step 1: Validate inputs
+// Normalise email and name
+final email = _emailController.text.trim().toLowerCase();
+final fullName = _nameController.text.trim();
 
-    final email = _emailController.text.trim();
+// Validate email
+if (email.isEmpty) {
+  _showSnackBar('Please enter your email address', isError: true);
+  return;
+}
 
-    if (!_isValidEmailDomain(email)) {
-      _showSnackBar(
-        'Please use an @educare.my or @gmail.com email address',
-        isError: true,
-      );
-      return;
-    }
+if (!_isValidEmailDomain(email)) {
+  _showSnackBar(
+    'Please use an @educare.my or @gmail.com email address',
+    isError: true,
+  );
+  return;
+}
 
-    if (_nameController.text.isEmpty) {
-      _showSnackBar('Please enter your full name', isError: true);
-      return;
-    }
+// Validate full name
+if (fullName.isEmpty) {
+  _showSnackBar('Please enter your full name', isError: true);
+  return;
+}
 
-    if (_passwordController.text.isEmpty) {
-      _showSnackBar('Please create a password', isError: true);
-      return;
-    }
+// Validate password
+if (_passwordController.text.isEmpty) {
+  _showSnackBar('Please create a password', isError: true);
+  return;
+}
 
-    if (_passwordController.text.length < 6) {
-      _showSnackBar('Password must be at least 6 characters', isError: true);
-      return;
-    }
+if (_passwordController.text.length < 6) {
+  _showSnackBar('Password must be at least 6 characters', isError: true);
+  return;
+}
 
     // Step 2: Show loading indicator
     setState(() {
@@ -96,7 +101,7 @@ class _StudentRegisterScreenState extends State<StudentRegisterScreen> {
       );
 
       // Step 3.1: Update display name
-      await userCredential.user?.updateDisplayName(_nameController.text.trim());
+      await userCredential.user?.updateDisplayName(fullName);
 
       // Step 4: Success message
       if (mounted) {
