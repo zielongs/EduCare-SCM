@@ -1,6 +1,6 @@
 /*--------------------------------------------------
 Author      : Alyssa Annabelle binti James Pekan
-Updated by  :
+Updated by  : M3 (d-amirah03) - SIMULATED CR-02 (Adaptive)
 Tested by   :
 Date        : 04 January 2026
 Description :
@@ -12,11 +12,26 @@ import 'package:http/http.dart' as http;
 
 class GeminiService {
   static const _apiKey = 'AIzaSyB6X8WALeQJ7HqM_wu1WNhmaNlIVoO1lsc';
-  static const _endpoint =
-      'https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent';
+  // SIMULATED CR-02 (Adaptive): Externalised Gemini API model configuration
+  // and updated legacy gemini-1.5-flash endpoint for newer Gemini API versions.
+  static const String defaultApiModel = String.fromEnvironment(
+    'GEMINI_MODEL',
+    defaultValue: 'gemini-2.5-flash',
+  );
+  static const String apiBaseUrl =
+      'https://generativelanguage.googleapis.com/v1beta/models';
+
+  final String apiModel;
+
+  const GeminiService({this.apiModel = defaultApiModel});
+
+  String get endpoint => '$apiBaseUrl/$apiModel:generateContent';
+
+  Uri buildRequestUri({String? apiKey}) =>
+      Uri.parse('$endpoint?key=${apiKey ?? _apiKey}');
 
   Future<String> generateText(String prompt) async {
-    final uri = Uri.parse('$_endpoint?key=$_apiKey');
+    final uri = buildRequestUri();
 
     final response = await http.post(
       uri,
