@@ -1,49 +1,45 @@
 # M7 Part B Integration Tracker
 
-Use this file to prepare Part B without inventing results. Leave actual-result and evidence fields as `PENDING` until the owner supplies genuine repository or verification evidence.
+Member: Alyssa Annabelle binti James Pekan (86283)
+Repository checked: 24 December 2026. Remote main: e3d2f36.
 
-## Evidence index
+This record supports B5, B6, B7 and the contribution record. M6 supplies the formal configuration audit findings.
 
-| ID | CR/section | Required evidence | Owner | Link/commit/figure | Review status |
-|---|---|---|---|---|---|
-| E0 | Baseline | `v1.0-baseline` tag and commit | M1/M6 | PENDING | PENDING |
-| E1 | CR-01 | Issue, branch, commits, PR/review, verification | CR-01 owner | PENDING | PENDING |
-| E2 | CR-02 | Issue, branch, commits, PR/review, redacted verification | CR-02 owner | PENDING | PENDING |
-| E3 | CR-03 | Issue, branch, commits, PR/review, verification | CR-03 owner | PENDING | PENDING |
-| E4 | CR-04 | Issue, branch, commits, PR/review, verification | CR-04 owner | PENDING | PENDING |
-| E5 | Release/audit | Maintained tag, traceability and configuration audit | M6 | PENDING | PENDING |
+## B5 – Verification and limitations
 
-## B1 impact-analysis intake
+| CR | Check | Expected result | Available result | Integration |
+|---|---|---|---|---|
+| CR-01 | Focused replacement status tests | Decision updates displayed status | Earlier verification: 2/2 tests passed. | [PR #2](https://github.com/zielongs/EduCare-SCM/pull/2), merged at 557cd13 |
+| CR-02 | Endpoint configuration and fallback tests | Correct endpoint and compatible fallback | Earlier verification: 3/3 tests passed. Report Fig. B5.2. | [PR #4](https://github.com/zielongs/EduCare-SCM/pull/4), merged at e3d2f36 |
+| CR-03 | Registration normalization and validation | Normalized input and whitespace rejection | Earlier targeted analysis passed; behavioural evidence pending. | [PR #8](https://github.com/zielongs/EduCare-SCM/pull/8), not merged |
+| CR-04 | Whitespace login and logging checks | Empty input blocked and sensitive print removed | Report records required-fields snackbar; focused automated test not confirmed. | [PR #6](https://github.com/zielongs/EduCare-SCM/pull/6), merged at 3027e4b |
 
-| CR | Direct affected item | Indirect dependency | Consequence | Check/evidence | Status |
-|---|---|---|---|---|---|
-| CR-01 | PENDING | PENDING | PENDING | PENDING | Waiting for owner |
-| CR-02 | `lib/services/gemini_service.dart` | Controller and AI/admin screens | Endpoint/configuration changes may affect recommendation flow | Static analysis, dependency review and redacted evidence | Draft only |
-| CR-03 | PENDING | PENDING | PENDING | PENDING | Waiting for owner |
-| CR-04 | `lib/student_login.dart` | Firebase Auth call and student navigation | Logging/input changes may affect login validation and privacy | Source review, whitespace case and no-sensitive-print check | Draft only |
+Limitations:
+- CR-01 demonstrates in-memory status. CR-02 checks configuration and fallback; live API operation and credential remediation remain unconfirmed.
+- CR-03 behavioural evidence and final integrated regression results remain pending. Earlier full analysis identified a stale default widget test.
 
-## B2 refined-risk intake
+## B6 – SDG 9 contribution
 
-| CR | Candidate ripple/refined risk | Priority | Actual check applied | Evidence | Status |
-|---|---|---|---|---|---|
-| CR-01 | PENDING | PENDING | PENDING | PENDING | Waiting |
-| CR-02 | Configuration change propagates through service, controller and UI; credential exposure remains a repository risk | High | PENDING | PENDING | Draft only |
-| CR-03 | PENDING | PENDING | PENDING | PENDING | Waiting |
-| CR-04 | Whitespace handling or removed logging may be inconsistent across other login/register screens | Medium | PENDING | PENDING | Draft only |
+Controlled changes, linked issues, commits and peer-reviewed pull requests make EduCare maintenance traceable and reviewable. CR-01 demonstrates a bounded correction with two passing widget tests and an integrated pull request. These practices support reliable and maintainable educational software, contributing indirectly to SDG 9 through continuous improvement of digital infrastructure. Evidence: [CR-01 PR #2](https://github.com/zielongs/EduCare-SCM/pull/2).
 
-## B5 verification intake
+## B7 – References and evidence index
 
-| CR | Acceptance condition | Procedure/input | Expected result | Actual result | Evidence/status |
-|---|---|---|---|---|---|
-| CR-01 | PENDING | PENDING | PENDING | PENDING | PENDING |
-| CR-02 | Labelled simulated endpoint change is traceable and introduces no new analyser errors | Inspect changed constant; run `flutter analyze`; review dependency path | Simulated change is present, traceable and no new errors are introduced | PENDING | PENDING |
-| CR-03 | PENDING | PENDING | PENDING | PENDING | PENDING |
-| CR-04 | Sensitive credential output is removed and whitespace-only input is blocked before Firebase | Inspect handler; search for sensitive print; check whitespace case; run `flutter analyze` | No sensitive print remains; whitespace-only input is rejected; no new analyser errors | PENDING | PENDING |
+| ID | Evidence | Location |
+|---|---|---|
+| E01 | Baseline | [v1.0-baseline](https://github.com/zielongs/EduCare-SCM/tree/v1.0-baseline), 8e19373 |
+| E02 | CR-01 | [Issue #1](https://github.com/zielongs/EduCare-SCM/issues/1), [PR #2](https://github.com/zielongs/EduCare-SCM/pull/2), 92c9089, b363378 |
+| E03 | CR-02 | [Issue #3](https://github.com/zielongs/EduCare-SCM/issues/3), [PR #4](https://github.com/zielongs/EduCare-SCM/pull/4), 3f9133e, e7ce3d5, report Figures B4.2–B4.4 and B5.2 |
+| E04 | CR-03 | [Issue #7](https://github.com/zielongs/EduCare-SCM/issues/7), [PR #8](https://github.com/zielongs/EduCare-SCM/pull/8), e7c4d3b |
+| E05 | CR-04 | [Issue #5](https://github.com/zielongs/EduCare-SCM/issues/5), [PR #6](https://github.com/zielongs/EduCare-SCM/pull/6), 43cc0e2 |
+| E06 | Configuration audit | Await final M6 findings |
+| E07 | Maintained release | v1.1-maintained pending |
 
-## B6 evidence gate
+## Remaining tasks
 
-Do not finalise the SDG 9 statement until at least one completed, evidenced activity exists. Suitable evidence includes reviewed CR pull requests, traceable commits, verification records, configuration-audit results and the maintained-version tag.
+- [ ] Obtain CR-03 acceptance, review and integration evidence.
+- [ ] Collect missing CR-01 and CR-04 evidence and confirm captions.
+- [ ] Obtain the final configuration audit and maintained release evidence.
+- [ ] Transfer verified entries into B5–B7 and Appendix A/B.
+- [ ] Cross-check the final report against the repository and presentation.
 
-## Integration rule
-
-M7 may structure, check and combine owner packages. M7 must not replace `PENDING` with an actual result, claim a review occurred, or mark acceptance as met without accessible evidence.
+Appendix A contribution: Prepared A3 and A6, reviewed report readiness, maintained the Part B tracker, drafted the SDG 9 contribution and consolidated available verification and evidence references.
